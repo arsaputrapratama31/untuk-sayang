@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khusus Untukmu <3</title>
+    <style>
+        /* Desain Latar Belakang Violet Gradasi Putih */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #fbc2eb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #4a2e80;
+        }
+
+        /* Halaman Login */
+        #login-screen {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(150, 120, 200, 0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffffff;
+            z-index: 10;
+            max-width: 350px;
+            width: 90%;
+        }
+
+        h2, h3 {
+            color: #6c5ce7;
+            margin-bottom: 20px;
+        }
+
+        input[type="password"] {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #dcdde1;
+            border-radius: 25px;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        input[type="password"]:focus {
+            border-color: #a29bfe;
+            box-shadow: 0 0 10px rgba(162, 155, 254, 0.5);
+        }
+
+        button {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.6);
+        }
+
+        /* Konten Utama (Disembunyikan di awal) */
+        #main-content {
+            display: none;
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.9);
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 3px solid #ffffff;
+            z-index: 5;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Pembungkus Foto */
+        .photo-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #a29bfe;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Surat Cinta Panjang */
+        .love-letter {
+            text-align: left;
+            line-height: 1.8;
+            font-size: 16px;
+            background: rgba(243, 230, 255, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 5px solid #6c5ce7;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        /* Bagian Tombol Interaktif */
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .interactive-btn {
+            background: #ffffff;
+            color: #6c5ce7;
+            border: 2px solid #a29bfe;
+            padding: 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .interactive-btn:hover {
+            background: #a29bfe;
+            color: white;
+        }
+
+        #pesan-kejutan {
+            font-weight: bold;
+            color: #e84393;
+            margin-top: 15px;
+            min-height: 40px;
+            font-size: 18px;
+        }
+
+        /* Efek Animasi Hati Berjatuhan */
+        .heart {
+            position: fixed;
+            color: #ff7675;
+            font-size: 20px;
+            position: absolute;
+            top: -10%;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); opacity: 1; }
+            100% { top: 110%; transform: translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div id="login-screen">
+        <h3>Hai Cantik / Ganteng! ❤️</h3>
+        <p>Masukkan tanggal jadian kita atau kata sandi rahasia untuk membuka isi hati ini:</p>
+        <input type="password" id="password-input" placeholder="Masukkan password...">
+        <br>
+        <button onclick="cekPassword()">Buka Hati ✨</button>
+        <p id="error-msg" style="color: red; font-size: 14px; margin-top: 10px; display: none;">Opps! Password salah, coba ingat-ingat lagi sayang~</p>
+    </div>
+
+    <div id="main-content">
+        <h2>Untuk Seseorang yang Paling Berharga ❤️</h2>
+        
+        <div class="photo-container">
+            <img src="foto-kamu.jpg" alt="Foto Kita">
+        </div>
+
+        <div class="love-letter">
+            <p>Halo Sayang,</p>
+            <p>Lewat halaman kecil ini, aku ingin menyampaikan banyak hal yang mungkin jarang atau belum sempat terucap langsung dari bibirku. Sejak kehadiranmu di hidupku, semuanya terasa menjadi jauh lebih berwarna, persis seperti latar belakang halaman ini yang cerah dan cantik.</p>
+            <p>Terima kasih ya sudah menjadi bagian terbaik dalam hari-hariku. Terima kasih sudah sabar menghadapi segala kurangku, dan terima kasih telah menjadi alasan kenapa aku selalu bersemangat untuk menjadi versi terbaik diriku setiap hari.</p>
+            <p>Aku tahu kita mungkin akan menghadapi banyak tantangan ke depan, tapi melihat ketulusan di matamu, aku yakin kita bisa melewati semuanya bersama-sama. Aku ingin terus menemanimu, melihatmu tersenyum, dan meraih mimpi-mimpi kita satu per satu di masa depan nanti.</p>
+            <p>Aku sayang kamu hari ini, esok, dan seterusnya. Selamanya.</p>
+        </div>
+
+        <h3>Klik tombol-tombol di bawah ini untuk melihat pesan kecilku: ✨</h3>
+        
+        <div class="button-grid">
+            <button class="interactive-btn" onclick="tampilPesan(1)">Kalau kamu lagi capek ☕</button>
+            <button class="interactive-btn" onclick="tampilPesan(2)">Kalau kamu lagi sedih 🥺</button>
+            <button class="interactive-btn" onclick="tampilPesan(3)">Alasan aku sayang kamu 🤔</button>
+            <button class="interactive-btn" onclick="tampilPesan(4)">Janji kecilku buat kamu 🤙</button>
+        </div>
+
+        <div id="pesan-kejutan"></div>
+    </div>
+
+    <script>
+        // ISI PASSWORD DI SINI (Bisa kamu ganti bebas)
+        const PASSWORD_RAHASIA = "kita"; 
+
+        function cekPassword() {
+            const input = document.getElementById("password-input").value;
+            const errorMsg = document.getElementById("error-msg");
+            
+            if (input.toLowerCase() === PASSWORD_RAHASIA.toLowerCase()) {
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+                mulaiAnimasiHati();
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+
+        // Fungsi menampilkan pesan berbeda saat tombol diklik
+        function tampilPesan(id) {
+            const output = document.getElementById("pesan-kejutan");
+            if (id === 1) {
+                output.innerText = "Istirahat dulu ya sayang, jangan dipaksain. Ingat, ada aku yang selalu mendukungmu dari sini. Semangat! 💕";
+            } else if (id === 2) {
+                output.innerText = "Jangan sedih ya... Dunia mungkin kadang menyebalkan, tapi kamu selalu punya aku tempat untuk pulang dan bersandar. 🥺❤️";
+            } else if (id === 3) {
+                output.innerText = "Karena bersamamu, aku merasa utuh. Kamu bukan cuma pasangan, tapi sahabat terbaik dan rumah ternyaman buatku. 😍";
+            } else if (id === 4) {
+                output.innerText = "Aku berjanji akan selalu berusaha membuatmu bahagia, mendengarkan ceritamu, dan menggandeng tanganmu sesulit apapun jalannya. 🤝✨";
+            }
+        }
+
+        // Membuat efek taburan hati otomatis
+        function mulaiAnimasiHati() {
+            const container = document.getElementById("hearts-container");
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.innerHTML = "❤️";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+                heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+                container.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
